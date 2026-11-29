@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rosqas"
+version = "0.1.0"
+description = "Reaction Observation by Scattering with Quantum Atomic Simulation"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Karel Berka"}
+]
+requires-python = ">=3.10"
+keywords = [
+    "computational chemistry",
+    "molecular dynamics",
+    "quasi-classical trajectories",
+    "chemical kinetics",
+    "reaction discovery",
+    "machine learning potentials",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "ase>=3.22.0",
+    "rdkit>=2023.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+gui = [
+    "psutil>=5.9.0",
+]
+qm = [
+    "tblite-python",
+]
+ml = [
+    "torch",
+    "requests",
+    "mace-torch",
+    "torchani",
+]
+
+[project.urls]
+Homepage = "https://github.com/KarelBerka/ROSQAS"
+Repository = "https://github.com/KarelBerka/ROSQAS"
+Documentation = "https://github.com/KarelBerka/ROSQAS/tree/main/docs"
+Issues = "https://github.com/KarelBerka/ROSQAS/issues"
+
+[project.scripts]
+rosqas = "rosqas.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rosqas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

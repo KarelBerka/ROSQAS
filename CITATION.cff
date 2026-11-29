@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use ROSQAS in your scientific research, please cite it using the following metadata."
+title: "ROSQAS: Reaction Observation by Scattering with Quantum Atomic Simulation"
+abstract: "An open-source, high-throughput Python package for automated bimolecular Quasi-Classical Trajectory (QCT) collision dynamics, reaction pathway discovery, micro-solvated droplet scattering, and macroscopic kinetic rate constant calculation using quantum and machine-learned potentials."
+authors:
+  - family-names: "Berka"
+    given-names: "Karel"
+    orcid: "https://orcid.org/0000-0001-9472-2589"
+    affiliation: "Department of Physical Chemistry, Faculty of Science, Palacký University Olomouc, Czech Republic"
+version: 0.1.0
+date-released: 2026-11-21
+license: MIT
+repository-code: "https://github.com/KarelBerka/ROSQAS"
+keywords:
+  - computational chemistry
+  - molecular dynamics
+  - quasi-classical trajectories
+  - chemical kinetics
+  - reaction discovery
+  - machine learning potentials
+  - quantum chemistry

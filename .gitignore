@@ -1,0 +1,48 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+env/
+venv/
+
+# Binaries & external calculator executables
+bin/
+*.exe
+*.dll
+
+# Temporary files, logs, and scratch
+*.tmp
+*.log
+*.bak
+*.diff
+scratch/
+.tempmediaStorage/
+
+# MOPAC & external calculation artifacts
+mopac.*
+*.arc
+*.mop
+*.out
+models/
+
+# Local SQLite databases, locks, and generated reports
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+ROSQASers/.*.lock
+ROSQASers/*.html
+ROSQASers/*.json
+!ROSQASers/rosqas_xtb.db
+!ROSQASers/rosqas_anion.db
+!ROSQASers/rosqas_report.html
+!ROSQASers/rosqas_xtb_report.html
+!ROSQASers/rosqas_anion_report.html
