@@ -6,21 +6,21 @@
 <h3 align="center"><strong>R</strong>eaction <strong>O</strong>bservation by <strong>S</strong>cattering with <strong>Q</strong>uantum <strong>A</strong>tomic <strong>S</strong>imulation</h3>
 
 <p align="center">
+  <a href="https://github.com/KarelBerka/ROSQAS/actions/workflows/ci.yml"><img src="https://github.com/KarelBerka/ROSQAS/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://github.com/KarelBerka/ROSQAS/actions/workflows/paper.yml"><img src="https://github.com/KarelBerka/ROSQAS/actions/workflows/paper.yml/badge.svg" alt="JOSS Paper PDF"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-90%20passed-brightgreen.svg" alt="Tests"></a>
-  <a href="docs/index.md"><img src="https://img.shields.io/badge/docs-Markdown-informational.svg" alt="Documentation"></a>
-  <a href="https://joss.theoj.org/"><img src="https://img.shields.io/badge/JOSS-submission%20ready-orange.svg" alt="JOSS Status"></a>
+  <a href="https://karelberka.github.io/ROSQAS/"><img src="https://img.shields.io/badge/docs-GitHub%20Pages-informational.svg" alt="Documentation"></a>
 </p>
 
-**ROSQAS** is an open-source, high-throughput Python package for **Bimolecular Quasi-Classical Trajectory (QCT) Collision Dynamics** and **Macroscopic Chemical Kinetics**. It automates reaction pathway discovery, sequential intermediate tracking, integral cross-sections $\sigma_r(T)$, thermal rate constants $k(T)$, Arrhenius activation energies $E_a$, and channel-resolved branching yields by simulating molecular collisions on-the-fly with semiempirical quantum mechanics (GFN2-xTB / GFN1-xTB / GFN0-xTB / MOPAC) or foundation machine-learned interatomic potentials (MACE-OFF23, TorchANI, ANI-1xnr, AIMNet2).
+**ROSQAS** is an open-source, high-throughput Python package for **Bimolecular Quasi-Classical Trajectory (QCT) Collision Dynamics** and **Macroscopic Chemical Kinetics**. It automates reaction pathway discovery, sequential intermediate tracking, integral cross-sections $\sigma_r(T)$, thermal rate constants $k(T)$, Arrhenius activation energies $E_a$, and channel-resolved branching yields by simulating molecular collisions on-the-fly with semiempirical quantum mechanics (GFN2/1/0-xTB, MOPAC PM7/PM6-D3H4), reactive force fields (LAMMPS ReaxFF), or foundation machine-learned interatomic potentials (MACE-OFF23, TorchANI / ANI-1xnr, AIMNet2).
 
 ---
 
 ## 🌟 Key Features
 
 - ⚛️ **Quantum & Foundation ML Potential Calculators:**
-  - Native ASE-compliant interface supporting **GFN2-xTB**, **GFN1-xTB**, **GFN0-xTB**, **GFN-FF**, **MACE-OFF23 / MACE-MP**, **TorchANI** (`ANI-2x`, `ANI-1xnr`), **AIMNet2**, **MOPAC** (`PM7`, `PM6-D3H4`), and LAMMPS **ReaxFF**.
+  - Native ASE-compliant interface supporting **GFN2-xTB**, **GFN1-xTB**, **GFN0-xTB**, **GFN-FF**, **MACE-OFF23 / MACE-MP**, **TorchANI** (`ANI-2x`, `ANI-1xnr`), **AIMNet2**, **MOPAC** (`PM7`, `PM6-D3H4`), LAMMPS **ReaxFF**, plus built-in ASE `emt`/`lj`/`morse` potentials for rapid zero-binary testing.
   - Explicit open-shell spin multiplicity propagation ($S=1/2$ radicals, triplet $\mathrm{O}_2/\mathrm{O}/\mathrm{CH}_2$, ions) and charge conservation across fragments.
 - 🎯 **Rigorous QCT Kinematic Sampling:**
   - Monte Carlo area-weighted impact parameter sampling over the collision disk: $b = b_{\text{max}} \sqrt{\xi}$.
@@ -43,26 +43,45 @@
 
 ## 📦 Installation
 
-### 1. Install ROSQAS from source:
+### Option 1: Conda Environment with `xtb` Included (Recommended)
 ```bash
 git clone https://github.com/KarelBerka/ROSQAS.git
 cd ROSQAS
-pip install -e .
+conda env create -f environment.yml
+conda activate rosqas
 ```
 
-### 2. Optional Dependencies (Dev Tests, GUI Diagnostics, QM & ML Potentials):
+### Option 2: Standard `pip` Installation
 ```bash
-pip install -e ".[dev]"       # Run automated pytest suite
+git clone https://github.com/KarelBerka/ROSQAS.git
+cd ROSQAS
+pip install -e ".[dev]"
+```
+
+Optional extras:
+```bash
 pip install -e ".[dev,gui]"   # Include psutil for live process monitoring in GUI
+pip install -e ".[qm]"        # tblite-python tight-binding backend (Linux/macOS)
 pip install -e ".[ml]"        # MACE, TorchANI, AIMNet2 (PyTorch)
 ```
 
-### 3. Setting up xTB (GFN2-xTB / GFN-FF):
-- **Linux / macOS:**
-  ```bash
-  conda install -c conda-forge xtb
-  ```
-- **Windows:** Download standalone `xtb.exe` from [Grimme Lab Releases](https://github.com/grimme-lab/xtb/releases) and place in `bin/xtb-6.7.1/bin/xtb.exe` (or on your system `PATH`).
+For Windows `xtb` setup, download standalone `xtb.exe` from [Grimme Lab Releases](https://github.com/grimme-lab/xtb/releases) and place it in `bin/xtb-6.7.1/bin/xtb.exe` or on your system `PATH`. See [docs/installation.md](docs/installation.md) for MOPAC and LAMMPS ReaxFF setup.
+
+---
+
+## ⚡ 10-Second Zero-Binary Quick Verify
+
+Verify your installation immediately after `pip install -e ".[dev]"` without any external quantum chemistry binaries (uses ASE's built-in EMT potential):
+
+```bash
+python examples/quick_verify.py
+```
+
+Inspect the pre-populated GFN2-xTB demo database included in the repository:
+
+```bash
+rosqas report --db ROSQASers/rosqas_xtb.db --id 1
+```
 
 ---
 
@@ -75,6 +94,8 @@ rosqas gui --port 8080
 python -m rosqas.cli gui --port 8080
 ```
 Opens `http://127.0.0.1:8080/` with live 2D chemical structure previews, 3D trajectory player, 2D sequential network diagrams, and SQLite database exploration.
+
+![ROSQAS Reaction Studio Web GUI](docs/assets/gui_studio.png)
 
 ### 2. Python API
 ```python
@@ -108,31 +129,27 @@ result.generate_report("ROSQASers/rosqas_report.html")
 ### 3. Command-Line Interface (CLI)
 ```bash
 # 1. Run reaction collision scan (with optional droplet / nanoreactor flags)
-python -m rosqas.cli run -a "CCO" -b "[OH]" -T 300 -n 50 --b-max 4.5 -c xtb --collision-mode fast_escape
+rosqas run -a "CCO" -b "[OH]" -T 300 -n 50 --b-max 4.5 -c xtb --collision-mode fast_escape
 
 # 2. Inspect reaction summary from SQLite database
-python -m rosqas.cli report --db ROSQASers/rosqas_results.db --id 1
+rosqas report --db ROSQASers/rosqas_xtb.db --id 1
 
 # 3. Generate 4-panel diagnostic dashboard image
-python -m rosqas.cli plot --db ROSQASers/rosqas_results.db --id 1 --out ROSQASers/rosqas_dashboard.png
+rosqas plot --db ROSQASers/rosqas_xtb.db --id 1 --out rosqas_dashboard.png
 
 # 4. Generate standalone interactive HTML report with 3D player
-python -m rosqas.cli html --db ROSQASers/rosqas_results.db --id 1 --out ROSQASers/rosqas_report.html
+rosqas html --db ROSQASers/rosqas_xtb.db --id 1 --out rosqas_report.html
 ```
 
 ---
 
-## 🔬 Scientific Methodology & Benchmarks
+## 🔬 Scientific Benchmarks & Reproducibility
 
-### 1. Collision Kinematics & Flux-Weighted Sampling
-For target $A$ and projectile $B$ with masses $m_A, m_B$, the reduced mass is $\mu = \frac{m_A m_B}{m_A + m_B}$. Impact parameters $b = b_{\max}\sqrt{\xi}$ sample the circular collision disk uniformly. At temperature $T$, collision energies are drawn from the flux-weighted Maxwell-Boltzmann distribution:
-$$f(E_{\text{col}}) = \frac{E_{\text{col}}}{(k_B T)^2} \exp\left(-\frac{E_{\text{col}}}{k_B T}\right)$$
-with COM-frame initial velocities ensuring zero net linear momentum ($\sum m_i \vec{v}_i = \vec{0}$).
+Reproduce the five representative GFN2-xTB benchmarks from the JOSS paper (`paper/paper.md`):
 
-### 2. Opacity Function, Cross Section & Thermal Rate Constant
-The integral reaction cross-section and macroscopic thermal rate constant are:
-$$\sigma_r(T) = 2\pi \int_0^{b_{\text{max}}} P(b)\, b \, db \approx \pi b_{\text{max}}^2 \frac{N_{\text{reactive}}}{N_{\text{total}}}, \qquad k(T) = g_e(T) \langle v_{\text{rel}} \rangle \sigma_r(T)$$
-where $\langle v_{\text{rel}} \rangle = \sqrt{\frac{8 k_B T}{\pi \mu}}$ is the mean thermal relative speed and $g_e(T)$ is the electronic degeneracy factor.
+```bash
+python examples/reproduce_benchmarks.py --db ROSQASers/joss_benchmarks.db --out joss_benchmarks_dashboard.png
+```
 
 ![ROSQAS Multi-Reaction Benchmark Suite](paper/reaction_benchmarks_dashboard.png)
 
@@ -149,7 +166,8 @@ pytest -v tests/
 
 ## 📚 Documentation & Citation
 
-- **Full User & Methodology Documentation:** [`docs/index.md`](docs/index.md)
+- **Online Documentation (MkDocs):** [https://karelberka.github.io/ROSQAS/](https://karelberka.github.io/ROSQAS/)
+- **Documentation Source:** [`docs/index.md`](docs/index.md) | [`installation.md`](docs/installation.md) | [`quickstart.md`](docs/quickstart.md) | [`methodology.md`](docs/methodology.md) | [`gui.md`](docs/gui.md) | [`api_reference.md`](docs/api_reference.md)
 - **JOSS Paper Manuscript:** [`paper/paper.md`](paper/paper.md)
 - **Contributing & Community Standards:** [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
 

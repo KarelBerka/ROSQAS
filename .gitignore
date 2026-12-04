@@ -41,8 +41,13 @@ models/
 ROSQASers/.*.lock
 ROSQASers/*.html
 ROSQASers/*.json
+ROSQASers/*.png
 !ROSQASers/rosqas_xtb.db
-!ROSQASers/rosqas_anion.db
-!ROSQASers/rosqas_report.html
+!ROSQASers/rosqas_xtb_dashboard.png
 !ROSQASers/rosqas_xtb_report.html
-!ROSQASers/rosqas_anion_report.html
+
+# Internal planning notes & local launcher scripts
+ROSQAS Master Implementation Plan Summary.md
+run_refined_cascade.py
+*.bat
+site/

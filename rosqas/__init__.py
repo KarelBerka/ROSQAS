@@ -6,7 +6,7 @@ from rosqas.api import run_reaction, ReactionResult
 from rosqas.db.storage import ROSQASDatabase
 from rosqas.calculators.factory import get_calculator
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "SimulationConfig",

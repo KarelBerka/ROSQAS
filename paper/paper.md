@@ -15,7 +15,7 @@ authors:
 affiliations:
   - name: Department of Physical Chemistry, Faculty of Science, Palacký University Olomouc, 17. listopadu 12, 771 46 Olomouc, Czech Republic
     index: 1
-date: 21 November 2026
+date: 04 December 2026
 bibliography: paper.bib
 ---
 
@@ -41,7 +41,7 @@ $$f(E_{\text{col}}) = \frac{E_{\text{col}}}{(k_B T)^2} \exp\left(-\frac{E_{\text
 so unweighted averages yield thermal rate constants. Standard scattering (`fast_escape`, `full_time`) uses the zero-momentum center-of-mass (COM) frame; `multi_collision` adds classical equipartition vibrational thermalization over surviving internal DOF (excluding translation, rigid rotation, and quantum ZPE).
 
 ## 2. Potentials, Adaptive Stopping & Micro-Solvation
-An ASE factory supports **GFN2/1/0-xTB** [@bannwarth2019gfn2], **GFN-FF** [@spicher2020gfnff], MOPAC (**PM7**, **PM6-D3H4**), LAMMPS **ReaxFF**, **MACE-OFF23** [@batatia2022mace; @kovacs2025maceoff], **TorchANI** (ANI-2x, **ANI-1xnr**) [@gao2020torchani; @zhang2024ani1xnr], and **AIMNet2** [@anstine2025aimnet2], with optional dual-stage handoffs. Three modes run: (i) **Fast Escape** (default), halting once separated fragments exceed $R_{\text{sep}} = 6.0\text{ \AA}$ with $v_{\text{sep}} > 0$ (plus a $120\text{ fs}$ buffer); (ii) **Nanoreactor**, re-aiming rebounds up to $N_{\text{recol}}$ times [@wang2014discovering]; and (iii) **Full Duration** ($4000\text{ fs}$). Micro-solvated Fibonacci $(H_2O)_n$ droplets apply a soft harmonic restraint on water oxygens with equal solute counter-forces, preserving exact negative gradients and linear momentum ($\sum_i \mathbf{F}_i = \mathbf{0}$).
+An ASE factory supports **GFN2/1/0-xTB** [@bannwarth2019gfn2], **GFN-FF** [@spicher2020gfnff], MOPAC (**PM7**, **PM6-D3H4**) [@stewart2013pm7; @rezac2012pm6d3h4], LAMMPS **ReaxFF** [@thompson2022lammps; @vanduin2001reaxff], **MACE-OFF23** [@batatia2022mace; @kovacs2025maceoff], **TorchANI** (ANI-2x, **ANI-1xnr**) [@gao2020torchani; @zhang2024ani1xnr], and **AIMNet2** [@anstine2025aimnet2], with optional dual-stage handoffs and built-in ASE EMT/LJ/Morse potentials for rapid zero-binary testing. Three modes run: (i) **Fast Escape** (default), halting once separated fragments exceed $R_{\text{sep}} = 6.0\text{ \AA}$ with $v_{\text{sep}} > 0$ (plus a $120\text{ fs}$ buffer); (ii) **Nanoreactor**, re-aiming rebounds up to $N_{\text{recol}}$ times [@wang2014discovering]; and (iii) **Full Duration** ($4000\text{ fs}$). Micro-solvated Fibonacci $(H_2O)_n$ droplets apply a soft harmonic restraint on water oxygens with equal solute counter-forces, preserving exact negative gradients and linear momentum ($\sum_i \mathbf{F}_i = \mathbf{0}$).
 
 ## 3. Topology & Chemical Kinetics
 Stopping checks and product perception share one additive covalent threshold, $\|\mathbf{r}_i - \mathbf{r}_j\| \le r_i^{\text{cov}} + r_j^{\text{cov}} + 0.45\text{ \AA}$. Fragments are parsed with RDKit (`rdDetermineBonds`, `allowChargedFragments=False`), charge reconciliation, and ground-state spin tables ($\mathrm{O}_2$, $\mathrm{O}$, $\mathrm{CH}_2$); unresolvable geometries are marked `perception_ok=False` (`reliable=False`), while mid-trajectory sampling extracts transient intermediates. From $N_{\text{total}}$ resolved and $N_{\text{react}}$ reactive trajectories [@levine2005molecular]:
@@ -59,9 +59,15 @@ if res.reliable:
     print(f"sigma={res.cross_section_angstrom2:.2f} A^2, k={res.rate_constant_cm3_s:.2e} cm^3/s")
 ```
 
-Across five verified GFN2-xTB benchmarks (\autoref{fig:benchmarks}), ROSQAS resolves regioselective H-abstraction in $\text{CH}_3\text{CH}_2\text{OH} + \bullet\text{OH}$ ($300\text{ K}$; $\alpha$-H $53.3\%$, $\beta$-H $26.7\%$, O–H $20.0\%$ within $b_{\max}=4.5\text{ \AA}$; converged $\sigma_r$ requires larger $b_{\max}$), $\text{CuH} + \text{CO}_2$ insertion ($400\text{ K}$, $33.1 \pm 6.4\text{ \AA}^2$), $\text{Cu–OCHO} + \text{H}_2$ hydrogenolysis ($300\text{ K}$, $58.5 \pm 3.5\text{ \AA}^2$), $\text{C}_{10}\text{H}_8 + \text{HSO}_3^+$ sulfonation ($353\text{ K}$, $15.7 \pm 6.3\text{ \AA}^2$), and $\text{CH}_3\text{Cl} + \text{I}^-$ $\text{S}_\text{N}2$ substitution ($600\text{ K}$, $1.5 \pm 1.5\text{ \AA}^2$). Interactive 3D movies and 2D cascades open via `rosqas gui`.
+Across five verified GFN2-xTB benchmarks (\autoref{fig:benchmarks}; reproducible via `examples/reproduce_benchmarks.py`), ROSQAS resolves regioselective H-abstraction in $\text{CH}_3\text{CH}_2\text{OH} + \bullet\text{OH}$ ($300\text{ K}$; $\alpha$-H $53.3\%$, $\beta$-H $26.7\%$, O–H $20.0\%$ within $b_{\max}=4.5\text{ \AA}$; converged $\sigma_r$ requires larger $b_{\max}$), $\text{CuH} + \text{CO}_2$ insertion ($400\text{ K}$, $33.1 \pm 6.4\text{ \AA}^2$), $\text{Cu–OCHO} + \text{H}_2$ hydrogenolysis ($300\text{ K}$, $58.5 \pm 3.5\text{ \AA}^2$), $\text{C}_{10}\text{H}_8 + \text{HSO}_3^+$ sulfonation ($353\text{ K}$, $15.7 \pm 6.3\text{ \AA}^2$), and $\text{CH}_3\text{Cl} + \text{I}^-$ $\text{S}_\text{N}2$ substitution ($600\text{ K}$, $1.5 \pm 1.5\text{ \AA}^2$). Interactive 3D movies, 2D sequential reaction cascades, and searchable SQLite databases open directly via `rosqas gui` (\autoref{fig:gui}).
 
 ![GFN2-xTB benchmarks: (a) opacity $P(b)$ for $\text{CuH} + \text{CO}_2$ ($400\text{ K}$, $N=25$, SE bars); (b) regioselective yields for $\text{CH}_3\text{CH}_2\text{OH} + \bullet\text{OH}$ ($300\text{ K}$, $N=15$); (c) flux-weighted phase space ($E_{\text{col}}$ vs. $b$) for $\text{CuH} + \text{CO}_2$; (d) cross-sections $\sigma_r \pm \Delta\sigma_r$ across five reaction classes.\label{fig:benchmarks}](reaction_benchmarks_dashboard.png)
+
+![ROSQAS Reaction Studio Web GUI inspecting the $\text{CH}_3\text{CH}_2\text{OH} + \bullet\text{OH}$ ($300\text{ K}$, GFN2-xTB) run: (left) SMILES setup wizard and collision configuration; (center) interactive `3Dmol.js` WebGL trajectory player and 2D sequential reaction network with yield-weighted pathways; (right) database run history sidebar.\label{fig:gui}](gui_studio.png)
+
+# Research Impact Statement
+
+By lowering the barrier to statistically rigorous direct QCT dynamics from weeks of bespoke scripting to a single SMILES-driven workflow, ROSQAS enables computational chemists to rapidly screen regioselectivity, radical capture cross-sections, catalytic elementary steps, and micro-solvated aerosol reactivity across semiempirical and foundation ML potentials. Explicit completeness tracking (`reliable` flags and binomial 95% upper bounds) prevents survivor-biased rate constants from entering downstream kinetic models, while the built-in Web Studio bridges production calculations with interactive mechanistic exploration and physical chemistry education.
 
 # State of the Field
 
@@ -75,7 +81,7 @@ Across five verified GFN2-xTB benchmarks (\autoref{fig:benchmarks}), ROSQAS reso
 
 # Software Quality, Availability, and AI Disclosure
 
-ROSQAS targets Python $\ge 3.10$ under the MIT license ([GitHub](https://github.com/KarelBerka/ROSQAS); [docs](https://github.com/KarelBerka/ROSQAS/tree/main/docs)). GitHub Actions CI runs 90 `pytest` unit and regression tests covering kinematics, equipartition thermalization, force-energy consistency, topology perception, completeness accounting, droplet momentum conservation, SQLite persistence, and GUI security.
+ROSQAS targets Python $\ge 3.10$ under the MIT license ([GitHub](https://github.com/KarelBerka/ROSQAS); [docs](https://karelberka.github.io/ROSQAS/)). Cross-platform GitHub Actions CI (Linux and Windows, Python 3.10–3.12) runs 90 `pytest` unit and regression tests plus a zero-binary CLI/API smoke check (`examples/quick_verify.py`), verifying kinematics, equipartition thermalization, finite-difference force-energy consistency, topology perception, completeness accounting, droplet momentum conservation, SQLite persistence, and GUI security.
 
 **AI usage disclosure:** Generative AI tools (Google Antigravity and Gemini models) assisted with software engineering, GUI implementation, refactoring, documentation, and manuscript drafting. All equations, conservation properties, code, benchmark outputs, and references were verified by the human author via deterministic tests, finite-difference force checks, energy-conservation tests, and literature audits.
 

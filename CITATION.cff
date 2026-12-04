@@ -7,8 +7,8 @@ authors:
     given-names: "Karel"
     orcid: "https://orcid.org/0000-0001-9472-2589"
     affiliation: "Department of Physical Chemistry, Faculty of Science, Palacký University Olomouc, Czech Republic"
-version: 0.1.0
-date-released: 2026-11-21
+version: 0.1.1
+date-released: 2026-12-04
 license: MIT
 repository-code: "https://github.com/KarelBerka/ROSQAS"
 keywords:

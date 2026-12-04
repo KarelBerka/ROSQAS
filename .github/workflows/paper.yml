@@ -1,0 +1,35 @@
+name: JOSS Paper PDF
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "paper/**"
+  workflow_dispatch:
+
+jobs:
+  build-paper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile JOSS PDF with OpenJournals Inara
+        run: |
+          docker run --rm \
+            --volume "${{ github.workspace }}/paper:/data" \
+            --user "$(id -u):$(id -g)" \
+            --env JOURNAL=joss \
+            openjournals/inara -o pdf paper.md
+
+      - name: Upload compiled JOSS PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rosqas-joss-paper-pdf
+          path: paper/paper.pdf
+          if-no-files-found: error

@@ -8,10 +8,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.11", "3.12"]
 
     steps:
@@ -31,3 +32,12 @@ jobs:
       - name: Run pytest suite
         run: |
           pytest -v tests/
+
+      - name: Verify CLI entry point
+        run: |
+          rosqas --help
+          rosqas report --db ROSQASers/rosqas_xtb.db --id 1
+
+      - name: Run zero-binary quick verification example
+        run: |
+          python examples/quick_verify.py

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rosqas"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reaction Observation by Scattering with Quantum Atomic Simulation"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -55,11 +55,15 @@ ml = [
     "mace-torch",
     "torchani",
 ]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.5.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/KarelBerka/ROSQAS"
 Repository = "https://github.com/KarelBerka/ROSQAS"
-Documentation = "https://github.com/KarelBerka/ROSQAS/tree/main/docs"
+Documentation = "https://karelberka.github.io/ROSQAS/"
 Issues = "https://github.com/KarelBerka/ROSQAS/issues"
 
 [project.scripts]
